@@ -40,8 +40,13 @@ public class ProgramOptionsTest {
     }
 
     private void assertInvalidCombinationsOfOptions(final String args, final String message) {
-        assertThatThrownBy(() -> new ProgramOptions(args.split(" ")).validateOptions())
+        assertThatThrownBy(() -> validateOptions(args))
                 .isInstanceOf(BadOptionsException.class)
                 .hasMessage(message);
+    }
+
+    private void validateOptions(final String args) throws BadOptionsException {
+        var programOptions = new ProgramOptions(args.split(" "));
+        programOptions.validateOptions();
     }
 }
