@@ -5,13 +5,14 @@ package net.ripe.rpki.ta.config;
 import net.ripe.rpki.ta.exception.BadOptionsException;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
-import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
+import org.apache.commons.cli.help.HelpFormatter;
+import org.apache.commons.cli.help.TextHelpAppendable;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 
 public class ProgramOptions {
 
@@ -34,53 +35,53 @@ public class ProgramOptions {
         options.addOption(Option.builder().longOpt(ENV_OPT).
                 hasArg().
                 desc("Must be one of 'local', 'dev', 'prepdev', 'pilot' or 'production'").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(INITIALISE_OPT).
                 hasArg(false).
                 desc("Initialise the trust anchor key pair and persist its state").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(GENERATE_TA_CERTIFICATE_OPT).
                 hasArg(false).
                 desc("Generate trust anchor certificate and persist its state").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(FORCE_NEW_TA_CERT_OPT).
             hasArg(false).
             desc("Force re-issuing new TA certificate. This option is mandatory if there are SIA differences between request and config (or request and stored TA state)").
-            build());
+            get());
 
         options.addOption(Option.builder().longOpt(REVOKE_NON_REQUESTED_OBJECTS)
                 .hasArg(false)
                 .desc("Revoke all objects that are not currently requested")
-                .build()
+                .get()
         );
 
         options.addOption(Option.builder().longOpt(EXPORT_TA_CERTIFICATE_OPT).
                 hasArg().
                 desc("Print trust anchor certificate to the file set as the option value").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(PRINT_TAL_OPT).
                 hasArg().
                 desc("Print TAL to file").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(REQUEST_OPT).
                 hasArg().
                 desc("Path to the request file to be processed").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(RESPONSE_OPT).
                 hasArg().
                 desc("Path to the response file that was processed").
-                build());
+                get());
 
         options.addOption(Option.builder().longOpt(STORAGE_DIRECTORY).
                 hasArg(true).
                 desc("Path to the persistent storage directory").
-                build());
+                get());
     }
 
     public ProgramOptions(String... args) throws BadOptionsException {
@@ -198,11 +199,18 @@ public class ProgramOptions {
     }
 
     public static String getUsageString() {
-        final HelpFormatter hf = new HelpFormatter();
-        final StringWriter sw = new StringWriter();
-        final PrintWriter pw = new PrintWriter(sw);
-        hf.printHelp(pw, hf.getWidth(), "ta.sh", null, options, hf.getLeftPadding(), hf.getDescPadding(), "", false);
-        return sw.toString();
+        final StringBuilder sb = new StringBuilder();
+        final HelpFormatter hf = HelpFormatter.builder()
+                .setHelpAppendable(new TextHelpAppendable(sb))
+                .setShowSince(false)
+                .get();
+        try {
+            hf.printHelp("ta.sh", null, options, "", false);
+        } catch (IOException e) {
+            // Appending to a StringBuilder does not throw
+            throw new UncheckedIOException(e);
+        }
+        return sb.toString();
     }
 
     @Override
