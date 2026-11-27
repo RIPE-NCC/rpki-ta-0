@@ -37,7 +37,7 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.caching=true -Dorg.gradle.parallel=true -Dorg.gradle.daemon=false"
 
 default:
-  image: gradle:jdk25
+  image: gradle:jdk25@sha256:a16370cdf4fab2bdec80810ba7f7d577fc2ce86eb1332b067031fcc19d947ed5
 
 lockfile:
   stage: .pre
@@ -80,7 +80,7 @@ build-release:
 
 .deploy: &deploy
   stage: deploy
-  image: docker-registry.ripe.net/swe/gitlab-ci/debian-deployenv
+  image: docker-registry.ripe.net/swe/gitlab-ci/debian-deployenv@sha256:2618bca32071d460f221fe9f603a5966c9c177c6044b00456f37572595973a6f
   # No caching of gradle data needed
   cache: []
   allow_failure: true
