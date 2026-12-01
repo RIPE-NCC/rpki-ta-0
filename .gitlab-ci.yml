@@ -37,7 +37,7 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.caching=true -Dorg.gradle.parallel=true -Dorg.gradle.daemon=false"
 
 default:
-  image: gradle:jdk25@sha256:a16370cdf4fab2bdec80810ba7f7d577fc2ce86eb1332b067031fcc19d947ed5
+  image: gradle:jdk25@sha256:18eb699bf90701dbf9eca8e8fcf54dffc5ecb173026e4ce07947729a74c8cfb6
 
 lockfile:
   stage: .pre
