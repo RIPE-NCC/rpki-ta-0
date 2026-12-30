@@ -80,7 +80,7 @@ build-release:
 
 .deploy: &deploy
   stage: deploy
-  image: docker-registry.ripe.net/swe/gitlab-ci/debian-deployenv@sha256:e182cd933af6fa859ed01f90284003936d0591b74df5fb2a059b03213fd97f5b
+  image: docker-registry.ripe.net/swe/gitlab-ci/debian-deployenv@sha256:4a69c12ffc0416b07da86bb3d674b336bfec4f9ed63c9f182ae501a976d47c88
   # No caching of gradle data needed
   cache: []
   allow_failure: true
